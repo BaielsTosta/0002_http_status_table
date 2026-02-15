@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Status HTTP</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <table id="http-status">
+      <caption>
+        <h1>Status HTTP</h1>
+      </caption>
+      <thead>
+        <th>Status</th>
+        <th>Nome</th>
+        <th>Categoria</th>
+        <th>Significado</th>
+        <th>Ação Frontend/Backend</th>
+      </thead>
+      <tr id="status-100">
+        <td>100</td>
+        <td>Continue</td>
+        <td>Informativo</td>
+        <td>
+          Resposta provisória indicando que o cliente deve continuar com a
+          solicitação
+        </td>
+        <td>Backend: Continua processando</td>
+      </tr>
+      <tr id="status-101">
+        <td>101</td>
+        <td>Switching Protocols</td>
+        <td>Informativo</td>
+        <td>Confirmação de mudança de protocolo solicitada pelo cliente</td>
+        <td>Backend: Muda protocolo de conexão</td>
+      </tr>
+      <tr id="status-102">
+        <td>102</td>
+        <td>Processing</td>
+        <td>Informativo</td>
+        <td>Servidor recebeu a requisição e está processando (WebDAV)</td>
+        <td>Frontend: Mostra loading | Backend: Processa</td>
+      </tr>
+      <tr id="status-103">
+        <td>103</td>
+        <td>Early Hints</td>
+        <td>Informativo</td>
+        <td>Pré-carregamento de recursos enquanto servidor prepara resposta</td>
+        <td>Frontend: Inicia pré-carregamento</td>
+      </tr>
+      <tr id="status-200">
+        <td>200</td>
+        <td>OK</td>
+        <td>Sucesso</td>
+        <td>
+          Solicitação bem-sucedida e recurso retornado no corpo da mensagem
+        </td>
+        <td>Frontend: Mostra dados | Backend: Registra sucesso</td>
+      </tr>
+      <tr id="status-201">
+        <td>201</td>
+        <td>Created</td>
+        <td>Sucesso</td>
+        <td>Novo recurso criado com sucesso (geralmente após POST ou PUT)</td>
+        <td>Frontend: Confirma criação | Backend: Loga criação</td>
+      </tr>
+      <tr id="status-202">
+        <td>202</td>
+        <td>Accepted</td>
+        <td>Sucesso</td>
+        <td>
+          Requisição aceita mas ainda não processada (processamento assíncrono)
+        </td>
+        <td>Frontend: Mostra "em processamento" | Backend: Processa async</td>
+      </tr>
+      <tr id="status-203">
+        <td>203</td>
+        <td>Non-Authoritative Information</td>
+        <td>Sucesso</td>
+        <td>
+          Metadados retornados diferem do servidor original (cópia
+          local/espelho)
+        </td>
+        <td>Frontend: Mostra dados com aviso | Backend: Registra fonte</td>
+      </tr>
+      <tr id="status-204">
+        <td>204</td>
+        <td>No Content</td>
+        <td>Sucesso</td>
+        <td>Requisição bem-sucedida mas sem conteúdo para retornar</td>
+        <td>Frontend: Limpa tela/atualiza | Backend: Confirma execução</td>
+      </tr>
+      <tr id="status-205">
+        <td>205</td>
+        <td>Reset Content</td>
+        <td>Sucesso</td>
+        <td>
+          Instrui o cliente a redefinir o documento enviado na solicitação
+        </td>
+        <td>Frontend: Limpa formulário</td>
+      </tr>
+      <tr id="status-206">
+        <td>206</td>
+        <td>Partial Content</td>
+        <td>Sucesso</td>
+        <td>Servidor retorna apenas parte do recurso (requisição com Range)</td>
+        <td>Frontend: Carrega parcialmente | Backend: Envia parcial</td>
+      </tr>
+      <tr id="status-207">
+        <td>207</td>
+        <td>Multi-Status</td>
+        <td>Sucesso</td>
+        <td>Transmite informações sobre múltiplos recursos (WebDAV)</td>
+        <td>Backend: Analisa múltiplos status</td>
+      </tr>
+      <tr id="status-208">
+        <td>208</td>
+        <td>Already Reported</td>
+        <td>Sucesso</td>
+        <td>
+          Evita enumerar repetidamente membros em múltiplas ligações (WebDAV)
+        </td>
+        <td>Backend: Evita duplicação</td>
+      </tr>
+      <tr id="status-226">
+        <td>226</td>
+        <td>IM Used</td>
+        <td>Sucesso</td>
+        <td>
+          Resposta é resultado de manipulações de instância aplicadas ao recurso
+        </td>
+        <td>Backend: Registra transformação</td>
+      </tr>
+      <tr id="status-300">
+        <td>300</td>
+        <td>Multiple Choices</td>
+        <td>Redirecionamento</td>
+        <td>
+          Requisição tem múltiplas respostas possíveis (usuário escolhe uma)
+        </td>
+        <td>Frontend: Mostra opções de redirecionamento</td>
+      </tr>
+      <tr id="status-301">
+        <td>301</td>
+        <td>Moved Permanently</td>
+        <td>Redirecionamento</td>
+        <td>
+          URL do recurso foi alterada permanentemente (novo URL fornecido)
+        </td>
+        <td>Frontend: Redireciona automaticamente</td>
+      </tr>
+      <tr id="status-302">
+        <td>302</td>
+        <td>Found</td>
+        <td>Redirecionamento</td>
+        <td>
+          URI do recurso foi alterado temporariamente, use a mesma URI no futuro
+        </td>
+        <td>Frontend: Redireciona temporariamente</td>
+      </tr>
+      <tr id="status-303">
+        <td>303</td>
+        <td>See Other</td>
+        <td>Redirecionamento</td>
+        <td>Direciona o cliente para obter recurso em outro URI com GET</td>
+        <td>Frontend: Redireciona com GET</td>
+      </tr>
+      <tr id="status-304">
+        <td>304</td>
+        <td>Not Modified</td>
+        <td>Redirecionamento</td>
+        <td>Recurso não foi modificado, cliente usa versão em cache</td>
+        <td>Frontend: Usa versão em cache</td>
+      </tr>
+      <tr id="status-305" class="deprecated">
+        <td>305</td>
+        <td>Use Proxy</td>
+        <td>Redirecionamento</td>
+        <td>
+          Deve acessar através de proxy (descontinuado por questões de
+          segurança)
+        </td>
+        <td>Backend: Configura proxy (descontinuado)</td>
+      </tr>
+      <tr id="status-306" class="deprecated">
+        <td>306</td>
+        <td>Unused</td>
+        <td>Redirecionamento</td>
+        <td>Código reservado, não mais utilizado (HTTP/1.1)</td>
+        <td>N/A: Não utilizar</td>
+      </tr>
+      <tr id="status-307">
+        <td>307</td>
+        <td>Temporary Redirect</td>
+        <td>Redirecionamento</td>
+        <td>Redirecionamento temporário mantendo o mesmo método HTTP</td>
+        <td>Frontend: Redireciona mantendo método</td>
+      </tr>
+      <tr id="status-308">
+        <td>308</td>
+        <td>Permanent Redirect</td>
+        <td>Redirecionamento</td>
+        <td>Redirecionamento permanente mantendo o mesmo método HTTP</td>
+        <td>Frontend: Redireciona permanente | Atualiza URL</td>
+      </tr>
+      <tr id="status-400">
+        <td>400</td>
+        <td>Bad Request</td>
+        <td>Erro do Cliente</td>
+        <td>Servidor não pode processar a requisição (sintaxe malformada)</td>
+        <td>Frontend: Valida formulário | Backend: Loga erro</td>
+      </tr>
+      <tr id="status-401">
+        <td>401</td>
+        <td>Unauthorized</td>
+        <td>Erro do Cliente</td>
+        <td>Cliente não autenticado; deve fornecer credenciais válidas</td>
+        <td>Frontend: Abre tela de login | Backend: Rejeita acesso</td>
+      </tr>
+      <tr id="status-402">
+        <td>402</td>
+        <td>Payment Required</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Código reservado para sistemas de pagamento digital (raramente usado)
+        </td>
+        <td>Frontend: Abre pagamento | Backend: Bloqueia acesso</td>
+      </tr>
+      <tr id="status-403">
+        <td>403</td>
+        <td>Forbidden</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Cliente não tem permissão de acesso ao recurso (identidade conhecida)
+        </td>
+        <td>Frontend: Mostra "acesso negado" | Backend: Loga tentativa</td>
+      </tr>
+      <tr id="status-404">
+        <td>404</td>
+        <td>Not Found</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Servidor não encontra o recurso solicitado (URL inválido ou recurso
+          removido)
+        </td>
+        <td>Frontend: Mostra página 404</td>
+      </tr>
+      <tr id="status-405">
+        <td>405</td>
+        <td>Method Not Allowed</td>
+        <td>Erro do Cliente</td>
+        <td>Método (GET, POST, etc) não é suportado pelo recurso</td>
+        <td>Backend: Valida método permitido</td>
+      </tr>
+      <tr id="status-406">
+        <td>406</td>
+        <td>Not Acceptable</td>
+        <td>Erro do Cliente</td>
+        <td>Servidor não encontra conteúdo conforme critérios do cliente</td>
+        <td>Backend: Verifica formato aceitável</td>
+      </tr>
+      <tr id="status-407">
+        <td>407</td>
+        <td>Proxy Authentication Required</td>
+        <td>Erro do Cliente</td>
+        <td>Autenticação é necessária pelo proxy (similar ao 401)</td>
+        <td>Backend: Solicita autenticação do proxy</td>
+      </tr>
+      <tr id="status-408">
+        <td>408</td>
+        <td>Request Timeout</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Servidor encerra conexão ociosa ou requisição não chegou a tempo
+        </td>
+        <td>Frontend: Oferece retry | Backend: Encerra conexão</td>
+      </tr>
+      <tr id="status-409">
+        <td>409</td>
+        <td>Conflict</td>
+        <td>Erro do Cliente</td>
+        <td>Requisição conflita com estado atual do servidor</td>
+        <td>Frontend: Alerta de conflito | Backend: Rejeita mudança</td>
+      </tr>
+      <tr id="status-410">
+        <td>410</td>
+        <td>Gone</td>
+        <td>Erro do Cliente</td>
+        <td>Conteúdo foi excluído permanentemente, sem redirecionamento</td>
+        <td>Frontend: Mostra "recurso removido"</td>
+      </tr>
+      <tr id="status-411">
+        <td>411</td>
+        <td>Length Required</td>
+        <td>Erro do Cliente</td>
+        <td>Cabeçalho Content-Length não está definido e é obrigatório</td>
+        <td>Backend: Valida cabeçalho Content-Length</td>
+      </tr>
+      <tr id="status-412">
+        <td>412</td>
+        <td>Precondition Failed</td>
+        <td>Erro do Cliente</td>
+        <td>Pré-condições indicadas pelo cliente não foram atendidas</td>
+        <td>Backend: Verifica pré-condições</td>
+      </tr>
+      <tr id="status-413">
+        <td>413</td>
+        <td>Payload Too Large</td>
+        <td>Erro do Cliente</td>
+        <td>Entidade da requisição é maior que o limite do servidor</td>
+        <td>Frontend: Alerta tamanho | Backend: Rejeita upload</td>
+      </tr>
+      <tr id="status-414">
+        <td>414</td>
+        <td>URI Too Long</td>
+        <td>Erro do Cliente</td>
+        <td>URI solicitado é mais longo do que o servidor pode interpretar</td>
+        <td>Backend: Valida tamanho máximo da URI</td>
+      </tr>
+      <tr id="status-415">
+        <td>415</td>
+        <td>Unsupported Media Type</td>
+        <td>Erro do Cliente</td>
+        <td>Formato de mídia da requisição não é suportado pelo servidor</td>
+        <td>Frontend: Alerta tipo inválido | Backend: Rejeita tipo</td>
+      </tr>
+      <tr id="status-416">
+        <td>416</td>
+        <td>Range Not Satisfiable</td>
+        <td>Erro do Cliente</td>
+        <td>Intervalo especificado no cabeçalho Range não pode ser atendido</td>
+        <td>Backend: Valida intervalo solicitado</td>
+      </tr>
+      <tr id="status-417">
+        <td>417</td>
+        <td>Expectation Failed</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Expectativa indicada pelo cabeçalho Expect não pode ser atendida
+        </td>
+        <td>Backend: Verifica expectativas</td>
+      </tr>
+      <tr id="status-418">
+        <td>418</td>
+        <td>I'm a teapot</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Rejeita a tentativa de coar café em um bule de chá (piada/RFC 2324)
+        </td>
+        <td>Frontend: Mostra easter egg | Backend: Rejeita</td>
+      </tr>
+      <tr id="status-421">
+        <td>421</td>
+        <td>Misdirected Request</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Requisição foi direcionada a servidor incapaz de produzir resposta
+        </td>
+        <td>Backend: Redireciona para servidor correto</td>
+      </tr>
+      <tr id="status-422">
+        <td>422</td>
+        <td>Unprocessable Content</td>
+        <td>Erro do Cliente</td>
+        <td>Requisição bem formada mas com erros semânticos (WebDAV)</td>
+        <td>Frontend: Mostra erro semântico | Backend: Valida dados</td>
+      </tr>
+      <tr id="status-423">
+        <td>423</td>
+        <td>Locked</td>
+        <td>Erro do Cliente</td>
+        <td>Recurso sendo acessado está bloqueado (WebDAV)</td>
+        <td>Backend: Verifica lock do recurso</td>
+      </tr>
+      <tr id="status-424">
+        <td>424</td>
+        <td>Failed Dependency</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Requisição falhou devido a falha de requisição anterior (WebDAV)
+        </td>
+        <td>Backend: Valida dependências</td>
+      </tr>
+      <tr id="status-425">
+        <td>425</td>
+        <td>Too Early</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Servidor não disposto a correr risco de processar requisição repetível
+        </td>
+        <td>Frontend: Aguarda e retenta | Backend: Rejeita</td>
+      </tr>
+      <tr id="status-426">
+        <td>426</td>
+        <td>Upgrade Required</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Servidor recusa executar com protocolo atual; requer atualização
+        </td>
+        <td>Frontend: Oferece upgrade | Backend: Solicita upgrade</td>
+      </tr>
+      <tr id="status-428">
+        <td>428</td>
+        <td>Precondition Required</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Servidor exige que requisição seja condicional (contra "atualização
+          perdida")
+        </td>
+        <td>Backend: Exige If-Match/If-None-Match</td>
+      </tr>
+      <tr id="status-429">
+        <td>429</td>
+        <td>Too Many Requests</td>
+        <td>Erro do Cliente</td>
+        <td>
+          Usuário enviou muitas requisições em pouco tempo (rate limiting)
+        </td>
+        <td>Frontend: Aguarda Retry-After | Backend: Bloqueia rate</td>
+      </tr>
+      <tr id="status-431">
+        <td>431</td>
+        <td>Request Header Fields Too Large</td>
+        <td>Erro do Cliente</td>
+        <td>Campos de cabeçalho da requisição são muito grandes</td>
+        <td>Backend: Valida tamanho dos headers</td>
+      </tr>
+      <tr id="status-451">
+        <td>451</td>
+        <td>Unavailable For Legal Reasons</td>
+        <td>Erro do Cliente</td>
+        <td>Recurso não pode ser fornecido legalmente (página censurada)</td>
+        <td>Frontend: Mostra "bloqueado legalmente"</td>
+      </tr>
+      <tr id="status-500">
+        <td>500</td>
+        <td>Internal Server Error</td>
+        <td>Erro do Servidor</td>
+        <td>
+          Servidor encontrou situação que não sabe como lidar (erro genérico)
+        </td>
+        <td>Frontend: Mostra erro genérico | Backend: Investiga urgente</td>
+      </tr>
+      <tr id="status-501">
+        <td>501</td>
+        <td>Not Implemented</td>
+        <td>Erro do Servidor</td>
+        <td>
+          Método da requisição não é suportado pelo servidor (GET e HEAD sim)
+        </td>
+        <td>Backend: Implementa método ou rejeita</td>
+      </tr>
+      <tr id="status-502">
+        <td>502</td>
+        <td>Bad Gateway</td>
+        <td>Erro do Servidor</td>
+        <td>
+          Servidor gateway recebeu resposta inválida do servidor de upstream
+        </td>
+        <td>Frontend: Oferece retry | Backend: Verifica upstream</td>
+      </tr>
+      <tr id="status-503">
+        <td>503</td>
+        <td>Service Unavailable</td>
+        <td>Erro do Servidor</td>
+        <td>
+          Servidor não está pronto para manipular requisição
+          (manutenção/sobrecarga)
+        </td>
+        <td>Frontend: Mostra "em manutenção" | Backend: Retorna Retry-After</td>
+      </tr>
+      <tr id="status-504">
+        <td>504</td>
+        <td>Gateway Timeout</td>
+        <td>Erro do Servidor</td>
+        <td>
+          Servidor gateway não conseguiu obter resposta do servidor a tempo
+        </td>
+        <td>Frontend: Mostra timeout | Backend: Investiga gateway</td>
+      </tr>
+      <tr id="status-505">
+        <td>505</td>
+        <td>HTTP Version Not Supported</td>
+        <td>Erro do Servidor</td>
+        <td>Versão do HTTP usada na requisição não é suportada</td>
+        <td>Backend: Valida versão HTTP</td>
+      </tr>
+      <tr id="status-506">
+        <td>506</td>
+        <td>Variant Also Negotiates</td>
+        <td>Erro do Servidor</td>
+        <td>
+          Erro de configuração interna: recurso variante configurado
+          inadequadamente
+        </td>
+        <td>Backend: Corrige configuração de negociação</td>
+      </tr>
+      <tr id="status-507">
+        <td>507</td>
+        <td>Insufficient Storage</td>
+        <td>Erro do Servidor</td>
+        <td>
+          Método não pode ser executado; servidor sem espaço de armazenamento
+          (WebDAV)
+        </td>
+        <td>Backend: Libera espaço/monitora disco</td>
+      </tr>
+      <tr id="status-508">
+        <td>508</td>
+        <td>Loop Detected</td>
+        <td>Erro do Servidor</td>
+        <td>
+          Servidor detectou loop infinito ao processar a requisição (WebDAV)
+        </td>
+        <td>Backend: Quebra o loop/valida redirecionamentos</td>
+      </tr>
+      <tr id="status-510">
+        <td>510</td>
+        <td>Not Extended</td>
+        <td>Erro do Servidor</td>
+        <td>
+          Extensões adicionais à requisição são necessárias para o servidor
+          atender
+        </td>
+        <td>Backend: Solicita extensões necessárias</td>
+      </tr>
+      <tr id="status-511">
+        <td>511</td>
+        <td>Network Authentication Required</td>
+        <td>Erro do Servidor</td>
+        <td>Cliente precisa se autenticar para obter acesso à rede</td>
+        <td>Frontend: Abre login de rede | Backend: Valida autenticação</td>
+      </tr>
+    </table>
+  </body>
+</html>

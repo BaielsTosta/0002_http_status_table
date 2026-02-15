@@ -1,0 +1,28 @@
+body {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 90%;
+  margin: 10% 5%;
+}
+
+th,
+td {
+  border: 1px solid #c4c4c4;
+}
+
+tr:nth-child(even) {
+  background-color: #a0a0a0; /* cinza claro */
+}
+
+tr:nth-child(odd) {
+  background-color: white;
+}
+
+tr.deprecated {
+  background-color: #e75858;
+}
